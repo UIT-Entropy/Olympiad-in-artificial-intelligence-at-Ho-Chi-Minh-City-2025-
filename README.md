@@ -1,30 +1,83 @@
-**Giới thiệu
--Dự án này tập trung vào bài toán phân loại các loại nấm (đông cô, tai mèo, tuyết khô) sử dụng học máy sâu, với thách thức lớn là tập dữ liệu huấn luyện rất nhỏ chỉ khoảng 200 ảnh. Nhóm đã áp dụng các kỹ thuật tối ưu hóa như tăng cường dữ liệu (data augmentation), chuyển đổi grayscale/RGB, mô hình ResNet kết hợp CBAM (Convolutional Block Attention Module), và huấn luyện theo giai đoạn để nâng cao độ chính xác phân loại.
+🍄 Mushroom Classification using Deep Learning
+🧠 Giới thiệu
 
+Dự án này tập trung vào bài toán phân loại hình ảnh các loại nấm gồm:
 
-**Thành viên trong đội
--Nguyễn Anh Khoa
--Nguyễn Bảo Quân
--Trần Thành Nhân
--Phạm Lê Huy Hoàng
+Đông cô (shiitake)
 
-**Kết quả đạt được
--Với các tối ưu hóa trong code, mô hình đã đạt độ chính xác lên tới 0.9975 trong vòng chung kết của cuộc thi AI (dựa trên dữ liệu kiểm tra nội bộ và đánh giá từ ban tổ chức). Điều này chứng tỏ hiệu quả của cách tiếp cận trong việc xử lý dữ liệu hạn chế, tránh overfitting và tận dụng tối đa các đặc trưng hình ảnh.
-Mô tả code
+Tai mèo (wood ear)
 
-**Cấu trúc chính:
--Phần khai báo và import thư viện (PyTorch, Torchvision, etc.).
--Định nghĩa dataset tùy chỉnh với augmentation cho grayscale và RGB.
--Xây dựng mô hình ResNetCBAM với attention mechanism.
--Huấn luyện theo 2 giai đoạn:
-.Giai đoạn 1: Phân loại grayscale cho lớp 0 và 1 (sử dụng LabelSmoothingLoss).
-.Giai đoạn 2: Phân loại RGB cho tất cả 3 lớp (sử dụng FocalLoss với trọng số lớp).
--Kết hợp dự đoán từ hai mô hình và xuất file CSV kết quả.
+Tuyết khô (white fungus)
 
-**Tối ưu hóa nổi bật:
--Sử dụng pre-trained weights từ ResNet101.s
--Sử dụng kiến trúc CBAM attentions để cường hóa features
--Augmentation: Horizontal/Vertical Flip, Resize, Normalize.
--Freezing layers để fine-tune hiệu quả.
--Scheduler giảm learning rate để ổn định huấn luyện.
--Kết hợp dự đoán dựa trên xác suất để cải thiện độ chính xác.
+Điểm thách thức lớn nhất là tập dữ liệu huấn luyện rất nhỏ, chỉ khoảng 200 ảnh.
+Nhóm đã áp dụng nhiều kỹ thuật tối ưu hóa học sâu để đạt hiệu quả cao, bao gồm:
+
+Data Augmentation (tăng cường dữ liệu)
+
+Chuyển đổi giữa grayscale và RGB
+
+Mô hình ResNet kết hợp CBAM (Convolutional Block Attention Module)
+
+Huấn luyện theo 2 giai đoạn nhằm giảm overfitting và tối ưu độ chính xác.
+
+👥 Thành viên nhóm
+
+Nguyễn Anh Khoa
+
+Nguyễn Bảo Quân
+
+Trần Thành Nhân
+
+Phạm Lê Huy Hoàng
+
+🏆 Kết quả đạt được
+
+Với các tối ưu hóa trong mô hình và huấn luyện, nhóm đã đạt được:
+
+🎯 Độ chính xác: 0.9975 (99.75%)
+✅ Đạt được trong vòng chung kết cuộc thi AI, được đánh giá trên dữ liệu kiểm tra nội bộ và chấm điểm bởi ban tổ chức.
+
+Kết quả này cho thấy hiệu quả của hướng tiếp cận trong:
+
+Xử lý bài toán với dữ liệu hạn chế
+
+Tránh hiện tượng overfitting
+
+Khai thác tối đa đặc trưng hình ảnh thông qua attention mechanism.
+
+🧩 Cấu trúc code chính
+🔹 1. Import và khởi tạo
+
+Sử dụng các thư viện: PyTorch, Torchvision, NumPy, Pandas, ...
+
+🔹 2. Dataset tùy chỉnh
+
+Hỗ trợ augmentation riêng biệt cho grayscale và RGB
+
+Bao gồm: Horizontal/Vertical Flip, Resize, Normalize
+
+🔹 3. Mô hình ResNet + CBAM
+
+Dựa trên ResNet101 (pre-trained)
+
+Tích hợp CBAM Attention Module để làm nổi bật các đặc trưng quan trọng của ảnh
+
+🔹 4. Quy trình huấn luyện 2 giai đoạn
+
+Giai đoạn 1:
+
+Huấn luyện mô hình grayscale cho 2 lớp đầu (0 và 1)
+
+Loss function: LabelSmoothingLoss
+
+Giai đoạn 2:
+
+Huấn luyện mô hình RGB cho 3 lớp đầy đủ
+
+Loss function: FocalLoss (có trọng số lớp để cân bằng dữ liệu)
+
+🔹 5. Kết hợp và xuất kết quả
+
+Kết hợp dự đoán từ hai mô hình dựa trên xác suất
+
+Xuất file kết quả định dạng .csv
